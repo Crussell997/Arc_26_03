@@ -9,7 +9,7 @@ import ifcopenshell.util.element
 # -------------------------------------------------
 
 # Change this path so it points to the IFC model on your own computer.
-model_path = Path(r"C:\Users\pauli\OneDrive - Danmarks Tekniske Universitet\Skrivebord\skole\Kandidat\1. semester\41934 Advanced BIM\B308X.ifc")
+model_path = Path(r"ENTER YOUR DIRECTORY HERE.ifc")
 
 
 
