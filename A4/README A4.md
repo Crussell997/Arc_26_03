@@ -101,9 +101,12 @@ The same goes for the door width. We can still check the overall width if the fr
 
 ## IDS
 
-We have made an [IDS](accessibility_requirements_simplified.ids) to check if the information needed by our tool is included in the model. It checks door widths, names of spaces, stairs and transport elements, accessibility information for marked bathrooms and ramp measurements.
+We have developed an [IDS](accessibility.ids) to check whether the model contains the information we would like to have available when running our tool. This includes information about door widths, floor locations, ramp dimensions and the classification of bathrooms. 
 
-For the IDS we have used a custom property set called `A4_Accessibility` to specify two properties: `ClearPassageWidth` for doors and `IsBathroom` for spaces. The tool can still run if these properties are not given, using the other information described above. The IDS is run separately from the Python tool and does not check the entire building against BR18.
+If some of this information is missing, the tool can in certain cases look for alternative information and still carry out parts of the analysis. The IDS therefore helps identify what information could be added to the model to make the results more reliable. 
+
+The IDS has been developed based on the [buildingSMART IDS documentation](https://github.com/buildingSMART/IDS/tree/development)
+
 
 ## Software license
 
