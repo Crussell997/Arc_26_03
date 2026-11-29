@@ -1,0 +1,480 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <ids:info>
+        <ids:title>Group 3 - A4 Accessibility</ids:title>
+        <ids:version>1.0</ids:version>
+        <ids:description>Preferred IFC information for the Group 3 accessibility tool. The Python tool can use fallback information even if this IDS reports missing information. This IDS checks model information, not BR18 compliance.</ids:description>
+        <ids:date>2026-11-29</ids:date>
+        <ids:purpose>Check information before running the A4 accessibility tool.</ids:purpose>
+    </ids:info>
+    <ids:specifications>
+        <ids:specification name="Door clear passage width" identifier="A4-01" ifcVersion="IFC2X3 IFC4X3_ADD2" description="Document actual free passage width. The Python tool can fall back to OverallWidth if clear passage is missing.">
+            <ids:applicability minOccurs="1" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCDOOR</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:property dataType="IFCPOSITIVELENGTHMEASURE" cardinality="required" instructions="Supply the measured clear opening as a positive length. A4_Accessibility is one possible property set; the tool also searches other property sets.">
+                    <ids:propertySet>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".+"/>
+                        </xs:restriction>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>ClearPassageWidth</ids:simpleValue>
+                    </ids:baseName>
+                    <ids:value>
+                        <xs:restriction base="xs:double">
+                            <xs:minExclusive value="0"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:property>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Door clear passage width (IFC4)" identifier="A4-01b" ifcVersion="IFC4" description="Same preferred information for IFC4 doors, including standard-case doors.">
+            <ids:applicability minOccurs="1" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCDOOR"/>
+                            <xs:enumeration value="IFCDOORSTANDARDCASE"/>
+                        </xs:restriction>
+                    </ids:name>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:property dataType="IFCPOSITIVELENGTHMEASURE" cardinality="required">
+                    <ids:propertySet>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".+"/>
+                        </xs:restriction>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>ClearPassageWidth</ids:simpleValue>
+                    </ids:baseName>
+                    <ids:value>
+                        <xs:restriction base="xs:double">
+                            <xs:minExclusive value="0"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:property>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Building storeys" identifier="A4-02" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Storey information helps locate the results in the model.">
+            <ids:applicability minOccurs="1" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:attribute cardinality="required">
+                    <ids:name>
+                        <ids:simpleValue>Name</ids:simpleValue>
+                    </ids:name>
+                </ids:attribute>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Floor location of circulation elements" identifier="A4-03" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Connect elements to their building storey, directly or through their spatial or assembly hierarchy. The script can also use referenced floors for vertical access.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCDOOR"/>
+                            <xs:enumeration value="IFCSTAIR"/>
+                            <xs:enumeration value="IFCRAMP"/>
+                            <xs:enumeration value="IFCRAMPFLIGHT"/>
+                        </xs:restriction>
+                    </ids:name>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" instructions="Assign a primary spatial location; document additional served floors separately.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Floor location of IFC4 standard-case doors" identifier="A4-03b" ifcVersion="IFC4" description="Connect standard-case doors to a building storey.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCDOORSTANDARDCASE</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Elevator floor location" identifier="A4-04" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Classified elevators need a primary location. The Python tool also searches names and referenced storeys.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCTRANSPORTELEMENT</ids:simpleValue>
+                    </ids:name>
+                    <ids:predefinedType>
+                        <ids:simpleValue>ELEVATOR</ids:simpleValue>
+                    </ids:predefinedType>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" instructions="Connect the elevator to a storey and reference the additional floors it serves.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Ramp flight measurements" identifier="A4-05" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Provide the measurements used for the gradient and width checks. The tool compares them with 5% and 1.30 m.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCRAMPFLIGHT</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:property dataType="IFCPLANEANGLEMEASURE" cardinality="required" instructions="Give the slope as a plane angle with valid IFC units, not as a percentage.">
+                    <ids:propertySet>
+                        <ids:simpleValue>Pset_RampFlightCommon</ids:simpleValue>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>Slope</ids:simpleValue>
+                    </ids:baseName>
+                </ids:property>
+                <ids:property dataType="IFCPOSITIVELENGTHMEASURE" cardinality="required" instructions="Give the clear width as a positive length.">
+                    <ids:propertySet>
+                        <ids:simpleValue>Pset_RampFlightCommon</ids:simpleValue>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>ClearWidth</ids:simpleValue>
+                    </ids:baseName>
+                    <ids:value>
+                        <xs:restriction base="xs:double">
+                            <xs:minExclusive value="0"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:property>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Room spaces" identifier="A4-06" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Individual room spaces with a floor and useful room information make bathroom identification possible.">
+            <ids:applicability minOccurs="1" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" instructions="Place room spaces under the corresponding building storey.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+                <ids:attribute cardinality="required" instructions="Use a meaningful name or room number; document the room function in the Name, LongName or ObjectType.">
+                    <ids:name>
+                        <ids:simpleValue>Name</ids:simpleValue>
+                    </ids:name>
+                </ids:attribute>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Accessibility information for designated bathrooms" identifier="A4-07" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="For spaces explicitly identified as bathrooms, document whether they are accessible.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+                <ids:property dataType="IFCBOOLEAN">
+                    <ids:propertySet>
+                        <ids:simpleValue>A4_Accessibility</ids:simpleValue>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>IsBathroom</ids:simpleValue>
+                    </ids:baseName>
+                    <ids:value>
+                        <ids:simpleValue>true</ids:simpleValue>
+                    </ids:value>
+                </ids:property>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:property dataType="IFCBOOLEAN" cardinality="required" instructions="Set true or false according to the actual design. Do not set all bathrooms to true.">
+                    <ids:propertySet>
+                        <ids:simpleValue>Pset_SpaceCommon</ids:simpleValue>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>HandicapAccessible</ids:simpleValue>
+                    </ids:baseName>
+                </ids:property>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Bathroom accessibility - Name" identifier="A4-081" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Applies to rooms identified by bathroom-related text, even if the IsBathroom flag is not supplied.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+                <ids:attribute>
+                    <ids:name>
+                        <ids:simpleValue>Name</ids:simpleValue>
+                    </ids:name>
+                    <ids:value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".*([Ww][Cc]|[Tt][Oo][Ii][Ll][Ee][Tt]|[Bb][Aa][Tt][Hh][Rr][Oo][Oo][Mm]|[Rr][Ee][Ss][Tt][Rr][Oo][Oo][Mm]).*"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:attribute>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:property dataType="IFCBOOLEAN" cardinality="required" instructions="Document whether the bathroom is designed to be accessible. The Python tool can also use its name as a less reliable fallback.">
+                    <ids:propertySet>
+                        <ids:simpleValue>Pset_SpaceCommon</ids:simpleValue>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>HandicapAccessible</ids:simpleValue>
+                    </ids:baseName>
+                </ids:property>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Bathroom accessibility - LongName" identifier="A4-082" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Applies to rooms identified by bathroom-related text, even if the IsBathroom flag is not supplied.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+                <ids:attribute>
+                    <ids:name>
+                        <ids:simpleValue>LongName</ids:simpleValue>
+                    </ids:name>
+                    <ids:value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".*([Ww][Cc]|[Tt][Oo][Ii][Ll][Ee][Tt]|[Bb][Aa][Tt][Hh][Rr][Oo][Oo][Mm]|[Rr][Ee][Ss][Tt][Rr][Oo][Oo][Mm]).*"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:attribute>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:property dataType="IFCBOOLEAN" cardinality="required" instructions="Document whether the bathroom is designed to be accessible. The Python tool can also use its name as a less reliable fallback.">
+                    <ids:propertySet>
+                        <ids:simpleValue>Pset_SpaceCommon</ids:simpleValue>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>HandicapAccessible</ids:simpleValue>
+                    </ids:baseName>
+                </ids:property>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Bathroom accessibility - ObjectType" identifier="A4-083" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2" description="Applies to rooms identified by bathroom-related text, even if the IsBathroom flag is not supplied.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+                <ids:attribute>
+                    <ids:name>
+                        <ids:simpleValue>ObjectType</ids:simpleValue>
+                    </ids:name>
+                    <ids:value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".*([Ww][Cc]|[Tt][Oo][Ii][Ll][Ee][Tt]|[Bb][Aa][Tt][Hh][Rr][Oo][Oo][Mm]|[Rr][Ee][Ss][Tt][Rr][Oo][Oo][Mm]).*"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:attribute>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:property dataType="IFCBOOLEAN" cardinality="required" instructions="Document whether the bathroom is designed to be accessible. The Python tool can also use its name as a less reliable fallback.">
+                    <ids:propertySet>
+                        <ids:simpleValue>Pset_SpaceCommon</ids:simpleValue>
+                    </ids:propertySet>
+                    <ids:baseName>
+                        <ids:simpleValue>HandicapAccessible</ids:simpleValue>
+                    </ids:baseName>
+                </ids:property>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Toilet fixtures by type (IFC4 IFC4X3_ADD2)" identifier="A4-09a" ifcVersion="IFC4 IFC4X3_ADD2" description="Toilet fixtures should be assigned to an individual room, not only to a storey.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCFLOWTERMINAL"/>
+                            <xs:enumeration value="IFCSANITARYTERMINAL"/>
+                        </xs:restriction>
+                    </ids:name>
+                    <ids:predefinedType>
+                        <ids:simpleValue>TOILETPAN</ids:simpleValue>
+                    </ids:predefinedType>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" instructions="Link each toilet to its bathroom space.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Toilet fixtures by Name (IFC4 IFC4X3_ADD2)" identifier="A4-10a1" ifcVersion="IFC4 IFC4X3_ADD2" description="Checks room containment for toilets identified by text, including generically classified fixtures.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCFLOWTERMINAL"/>
+                            <xs:enumeration value="IFCSANITARYTERMINAL"/>
+                        </xs:restriction>
+                    </ids:name>
+                </ids:entity>
+                <ids:attribute>
+                    <ids:name>
+                        <ids:simpleValue>Name</ids:simpleValue>
+                    </ids:name>
+                    <ids:value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".*[Tt][Oo][Ii][Ll][Ee][Tt].*"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:attribute>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" instructions="Link each toilet to the individual bathroom IfcSpace.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Toilet fixtures by ObjectType (IFC4 IFC4X3_ADD2)" identifier="A4-10a2" ifcVersion="IFC4 IFC4X3_ADD2" description="Checks room containment for toilets identified by text, including generically classified fixtures.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCFLOWTERMINAL"/>
+                            <xs:enumeration value="IFCSANITARYTERMINAL"/>
+                        </xs:restriction>
+                    </ids:name>
+                </ids:entity>
+                <ids:attribute>
+                    <ids:name>
+                        <ids:simpleValue>ObjectType</ids:simpleValue>
+                    </ids:name>
+                    <ids:value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".*[Tt][Oo][Ii][Ll][Ee][Tt].*"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:attribute>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" instructions="Link each toilet to the individual bathroom IfcSpace.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Toilet fixtures by type (IFC2X3)" identifier="A4-09b" ifcVersion="IFC2X3" description="Toilet fixtures should be assigned to an individual room, not only to a storey.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCFLOWTERMINAL</ids:simpleValue>
+                    </ids:name>
+                    <ids:predefinedType>
+                        <ids:simpleValue>TOILETPAN</ids:simpleValue>
+                    </ids:predefinedType>
+                </ids:entity>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" instructions="Link each toilet to its bathroom space.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Toilet fixtures by Name (IFC2X3)" identifier="A4-10b1" ifcVersion="IFC2X3" description="Checks room containment for toilets identified by text, including generically classified fixtures.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCFLOWTERMINAL</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+                <ids:attribute>
+                    <ids:name>
+                        <ids:simpleValue>Name</ids:simpleValue>
+                    </ids:name>
+                    <ids:value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".*[Tt][Oo][Ii][Ll][Ee][Tt].*"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:attribute>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" instructions="Link each toilet to the individual bathroom IfcSpace.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+        <ids:specification name="Toilet fixtures by ObjectType (IFC2X3)" identifier="A4-10b2" ifcVersion="IFC2X3" description="Checks room containment for toilets identified by text, including generically classified fixtures.">
+            <ids:applicability minOccurs="0" maxOccurs="unbounded">
+                <ids:entity>
+                    <ids:name>
+                        <ids:simpleValue>IFCFLOWTERMINAL</ids:simpleValue>
+                    </ids:name>
+                </ids:entity>
+                <ids:attribute>
+                    <ids:name>
+                        <ids:simpleValue>ObjectType</ids:simpleValue>
+                    </ids:name>
+                    <ids:value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value=".*[Tt][Oo][Ii][Ll][Ee][Tt].*"/>
+                        </xs:restriction>
+                    </ids:value>
+                </ids:attribute>
+            </ids:applicability>
+            <ids:requirements>
+                <ids:partOf cardinality="required" relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" instructions="Link each toilet to the individual bathroom IfcSpace.">
+                    <ids:entity>
+                        <ids:name>
+                            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+                        </ids:name>
+                    </ids:entity>
+                </ids:partOf>
+            </ids:requirements>
+        </ids:specification>
+    </ids:specifications>
+</ids:ids>
