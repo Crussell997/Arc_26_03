@@ -1,2 +1,2 @@
 # Change this to your local IFC file. Keep the r before the quotes on Windows.
-MODEL_PATH = r"path to your ifc"
+MODEL_PATH = r"C:\Users\pauli\OneDrive - Danmarks Tekniske Universitet\Skrivebord\skole\Kandidat\1. semester\41934 Advanced BIM\B308X.ifc"
