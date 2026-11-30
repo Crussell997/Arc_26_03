@@ -1,0 +1,22 @@
+{
+  "stairs_found": 1,
+  "elevators_found": 0,
+  "ramps_found": 0,
+  "ramp_flights_found": 0,
+  "maximum_ramp_gradient": 0.05,
+  "minimum_ramp_width_m": 1.3,
+  "stairs_without_floor": 0,
+  "floor_results": [
+    "ES_Stue: No suitable elevator or ramp identified."
+  ],
+  "ramp_flight_results": [],
+  "report": [
+    "2. VERTICAL ACCESS",
+    "------------------",
+    "Stairs: 1 | Elevators: 0 | Ramps: 0",
+    "\nFloors with stairs:",
+    "ES_Stue: No suitable elevator or ramp identified.",
+    "Action: Review whether an elevator is required under BR18 section 244.",
+    "\nNOTE: Preliminary IFC screening, not proof of BR18 compliance."
+  ]
+}

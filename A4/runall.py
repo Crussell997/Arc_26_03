@@ -7,6 +7,7 @@ from pathlib import Path
 from door_accessibility.src.main import analyse as check_doors
 from vertical_accessibility.src.main import analyse as check_vertical
 from bathroom_accessibility.src.main import analyse as check_bathrooms
+from accessibility_report.src.main import create_report
 
 from settings import MODEL_PATH
 
@@ -57,14 +58,33 @@ def main():
 
 
 def run_analyses(model, results_dir=None):
+
+    results = {}
+
     for name, analyse in ANALYSES.items():
         result = analyse(model)
+
         destination = (
             Path(__file__).resolve().parent / name / "results"
             if results_dir is None else Path(results_dir) / name
         )
+
         output = save_result(result, destination)
+        results[name] = result
+
         print(f"{name}: Result saved to: {output.resolve()}")
+
+    # Create the combined accessibility report.
+    report = create_report(results)
+
+    destination = (
+        Path(__file__).resolve().parent / "accessibility_report" / "results"
+        if results_dir is None else Path(results_dir) / "accessibility_report"
+    )
+
+    output = save_result(report, destination)
+
+    print(f"Accessibility report saved to: {output.resolve()}")
 
 
 if __name__ == "__main__":

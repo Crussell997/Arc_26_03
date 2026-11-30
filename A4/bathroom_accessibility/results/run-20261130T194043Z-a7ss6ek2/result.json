@@ -1,0 +1,23 @@
+{
+  "toilets_found": 10,
+  "bathroom_spaces_found": 0,
+  "toilets_without_space": 10,
+  "floor_results": [
+    "E1_1. sal: 1 toilet fixture(s), 0 bathroom space(s).",
+    "  Cannot verify: no individual bathroom spaces identified.",
+    "ES_Stue: 9 toilet fixture(s), 0 bathroom space(s).",
+    "  Cannot verify: no individual bathroom spaces identified."
+  ],
+  "report": [
+    "3. BATHROOM ACCESSIBILITY",
+    "-------------------------",
+    "Toilets: 10 | Bathroom spaces: 0",
+    "E1_1. sal: 1 toilet fixture(s), 0 bathroom space(s).",
+    "  Cannot verify: no individual bathroom spaces identified.",
+    "ES_Stue: 9 toilet fixture(s), 0 bathroom space(s).",
+    "  Cannot verify: no individual bathroom spaces identified.",
+    "\n10 toilet fixture(s) are not linked to individual room spaces.",
+    "Action: Link toilets to their bathroom IfcSpace elements.",
+    "\nNOTE: Preliminary IFC screening, not proof of BR18 compliance."
+  ]
+}
