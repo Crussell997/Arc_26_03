@@ -1,148 +1,82 @@
-# Week 11 IFC starter
+# A2
 
-A minimal extension of the course's
-[Working Together example](https://github.com/timmcginley/41934/blob/main/Activities/workingTogether.md).
-Start coding now; output definitions can develop after your team discussion.
-This starter does not execute in node-comply or replace the Speckle template.
+## A2a: About your Group
+-	Pauline - 2
+-	Gabriel - 2
+-	Charlotte - 2
 
-## Copy into your repository
 
-Copy this whole folder into your existing repository as
-`A4`. Open a terminal in that copied folder.
-Use your course-supported Python installation with IfcOpenShell support.
-The starter was validated on Windows with Python 3.14 and the pinned
-IfcOpenShell 0.9.0.post1 dependency.
+Our group's focus area is Architecture and we have the manager's role.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
 
-Edit [settings.py](settings.py) once to point to your local IFC:
+## A2b: Identify Claim
+For this assignment, we have chosen to review the report from Building # 2601.
 
-```python
-MODEL_PATH = r"C:\Users\Student\Downloads\building.ifc"
-```
+The claim we want to investigate is whether the building can be considered well-functioning and accessible not only for able bodied users, but also for users with physical functional disabilities. These are people who have reduced mobility, cerebral palsy, and are paralyzed to name a few. We want to check whether physical functional disabled users have access to the same main facilities and freedom of movement within the building as other users. 
 
-Keep the `r` before the quotes so Windows backslashes work as written.
-Then run without typing the path each time:
+More specifically, we want to investigate whether the building provides equal access between floors, whether doors are sufficiently wide enough for wheelchair users, and whether accessible bathrooms are provided where regular bathrooms are made available. For example, if able bodied users can move between the floors using stairs, we want to check whether there is also an accessible alternative such as an elevator available. Similarly, in movement through doors and hallways we want to check whether or not they accommodate wheelchair users.
 
-```powershell
-.\.venv\Scripts\python.exe runall.py
-```
+We have selected this claim because accessibility is important, and in the proposed renovations, often overlooked features. It is an important part of making a building functional for all its users. 
 
-The runner imports this setting; your reusable analysis stays in its own folder.
-Relative settings paths are resolved from the A4 folder.
-You can still override the setting for one run by passing a quoted IFC path
-after `runall.py`. Avoid committing personal paths when sharing your code.
+A building may appear well functioning from a general architectural perspective, while there is significant barriers for people with reduced mobility. By checking accessibility directly in the IFC model, and comparing the relevant building elements with accessibility requirements, we seek to identify whether the design provides equal access or whether important accessibility features need to be implemented.
 
-If `python` selects the wrong
-installation on Windows, use the Python launcher (`py`) to create the environment.
-Do not upload private models. The source IFC is opened for reading; the runner
-does not write it back.
 
-## Edit the analysis, not the runner
+## A2c: Use Case
+To check our claim, we would analyze the IFC model against relevant BR18 accessibility requirements, mainly found in § 48 - § 62. These specifies that users should be able to independently reach, enter and use the building’s functions, allowing us to assess whether disabled users have equal access to the same facilities as able bodied users.
 
-Edit [window_count/src/main.py](window_count/src/main.py).
-The starting `analyse(model)` counts
-`IfcWindow` instances and returns a dictionary:
+We would do so by comparing relevant IFC elements. For example, if an IFCStair connects to a set of floors, we would check for an accessible alternative, such as an elevator represented by IFCTransportElement. We would also assess doors, hallways and bathroom facilities using more specific BR18 requirements where needed.
 
-```json
-{"window_count": 12}
-```
+The claim should be checked during the design process, while changes to the building layout and accessibility solutions can still be made, allowing changes to be made before the design is finalized or construction begins.
 
-Zero means that the opened model contains no `IfcWindow` instances; it does not
-prove that a building has no physical windows. The example makes no compliance
-assessment. Missing files, unreadable IFCs and execution failures are errors,
-not substitute results.
+The claim relies mainly on information obtained from the IFC design model, together with external regulatory information (BR18).
 
-The function receives a real IfcOpenShell model, so normal IFC interrogation
-works. Do not modify the supplied model unless explicitly agreed. Return
-JSON-compatible values: dictionaries with string keys, lists, strings, finite
-numbers, booleans or `None`. Convert IFC entities to agreed properties and
-GlobalIds when exporting; do not return IFC objects directly.
+The relevant phase is therefore, as mentioned before, the design phase, since the purpose of the tool is to evaluate whether the proposed building design provides sufficient accessibility before it is constructed.
 
-If a later function needs further IFC interrogation, it can use the original
-model and resolve GlobalIds. JSON records are not IfcOpenShell entities.
-Other functions may accept datasets instead; not every function needs a model.
+The primary BIM purpose is to analyze, seeing as information in the IFC model is analyzed to determine whether the accessibility requirements are satisfied. The results would then also be communicated to the architect or other designers, ensuring awareness of the problem.
 
-## Inspect and share deliberately
+The BIM use case closest to ours would be 12: Code Validation – it is in fact so similar, one might say they are the same. Our tool, however, has a different scope and implementation, seeing as we are focusing solely on accessibility in relation to BR18 regulations, and not on things such as fire safety or structural rules which the use case also easily could be used for.
 
-Each successful analysis writes
-`<analysis-name>/results/run-<UTC-time>-<unique-suffix>/result.json`.
-Earlier results are not overwritten. If writing fails, an incomplete folder may
-remain; only a successful terminal message confirms that the result was written.
-New runs are local experiments, not automatic deliveries to another team.
-The optional `--results-dir <folder>` override instead writes to
-`<folder>/<analysis-name>/run-.../result.json`. Existing results from older
-layouts are left in place, not moved or deleted.
+With the following BPMN diagram, we want to show our initial thoughts on the entire process, from receiving the design model to reporting the accessibility problems.
 
-For now, select one result manually, record its model version, code commit,
-settings and limitations, and share a commit-specific link to approved data.
-Record that link in the canvas block's Notes. Save the block and then
-**Save shared workspace**. Linking code does not execute it.
+![BPMN diagram sketch](IMG/BPMN_diagram_sketch.png)
 
-This starter intentionally has no automatic `run.json`, publishing pointer,
-review workflow or GitHub discovery. Those can be added around the callable
-function after reviewing the teams' agreed outputs. Keep selected results;
-do not treat the folder timestamp as model/code provenance.
 
-Before sharing meaningful updates, add a dated entry to
-[CHANGELOG.md](CHANGELOG.md). Respect your repository's licence and acknowledge
-the course example; this starter does not add a separate licence.
 
-## Reuse the function
+## A2d: Scope the use case
+Our tool will focus on the automated accessibility check of the IFC model. The tool will therefore not cover the entire design or code validation process, but only the part where accessibility related IFC information is given, which will be extracted and checked against the corresponding BR18 requirements and reported back to the architect / designer.
 
-With the A4 folder on the Python import path, another script can import
-`from window_count.src.main import analyse` and call `analyse(model)`. Importing it does not load a
-model or write files. The runner is only the local entry point.
+The architect / designer will provide the tool with the IFC model and review the results, while decisions on if and how the design should be changed remain outside of the scope.
 
-## Add another analysis
 
-The shared runner loads the IFC once and passes it to each registered analysis.
-Keep the model unchanged so one analysis does not affect another.
+## A2e: Tool Idea
+Our idea is to develop a tool that checks accessibility in a given IFC model against the regulations found in BR18. The tool would extract relevant elements such as IFCStair, IFCDoor and specified spaces such as hallways and bathrooms, and check whether an accessible counterpart was also provided. If not, the tool will add this error to a list, which in the end will be printed as part of a report covering the entire building, thereby making the designer aware of said problem.
 
-```text
-A4/
-  settings.py
-  runall.py
-  window_count/
-    __init__.py
-    src/
-      __init__.py
-      main.py
-    results/
-      run-.../
-        result.json
-```
+The business value is that accessibility checks could be performed faster and more consistently during the design phase. This could help architects and designers identify problems earlier, reducing the risk of possible redesign or redoing once the project is in a later phase, or possibly has been completed.
 
-Copy `window_count` to another clearly named folder (without copying its results)
-and adapt its `src/main.py`. Import the new callable in `runall.py` and add its
-folder name to `ANALYSES`, for example:
+The societal value is that the tool could help make sure that more buildings can be used independently by users with disabilities. By making it an OpenBIM tool, we are making sure that the checks are less dependent on specific BIM software, allowing it to be used across different IFC models and projects. 
 
-```python
-from door_count.src.main import analyse as count_doors
+After working further with the tool and clarifying its purpose and scope, we have updated the initial BPMN diagram shown in A2c. The revised diagram better reflects how we now intend the accessibility tool to work, while focusing more clearly on the parts of the process the tool will perform.
 
-ANALYSES = {
-    "window_count": count_windows,
-    "door_count": count_doors,
-}
-```
+![Final BPMN diagram](IMG/BPMN_diagram_A2.svg)
 
-Keep the existing window import as well. Each registered analysis receives its
-own results folder. The runner stops with an error if an analysis fails;
-earlier successful outputs remain, so a partially completed run is not an
-all-analysis success. Analyses are independent here: ordering in this dictionary
-does not pass one result into another function.
 
-## Check the starter
+## A2f: Information Requirements
+To perform the checks needed, the tool needs to extract information about stairs, elevators, doors, hallway widths and bathroom spaces – and maybe more. This information should be found in the model, as it is an IFC type. It would do so by using the prompt: 
 
-From this folder:
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests
-```
+**model.by_type(*“IFC type you want to locate”*)**
 
-The tests create a tiny IFC, run the example twice, check separate analysis
-outputs and check import-safe reuse.
-Extend or replace the example test when you change the analysis.
+
+For example, if “IFCStair” is located within the model, the tool will proceed to look for “IFCTransportElement” which is how an elevator is defined. If an elevator cannot be found, it will add this information to an open string as an error message. After this, it will go on to the next type. 
+
+For the width of the door, we will use the information *OverallWidth* which is an attribute to IFCDoor, which represents the width of the door opening. We will then compare this to the 0,77 m. required by BR18, and if it is narrower than this, we will add it to the open string.
+
+IFCspaces will be checked by identifying all the space through IFCSpaceType which would allow use to determine if the spaces are hallways, rooms, and bathrooms. 
+
+At the end of the analysis, the full list of possible errors will be printed to the user, and they will get an overview of where action is needed.
+
+The main things we need to learn are how to do the thing with IFCSpaces that we haven’t yet described. We also need to learn how to determine which floors a stair or elevator connects and how to check the width of a IFCSpace such as a hallway using ifcOpenShell.
+
+
+## A2g: Identify appropriate software license
+We would choose the GPL-3.0 license, seeing as the project contains source code. We do this because it allows others to use, improve and redistribute the tool, while keeping newer versions under the same open license.
