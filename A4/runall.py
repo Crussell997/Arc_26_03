@@ -4,10 +4,17 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from window_count.src.main import analyse as count_windows
+from door_accessibility.src.main import analyse as check_doors
+from vertical_accessibility.src.main import analyse as check_vertical
+from bathroom_accessibility.src.main import analyse as check_bathrooms
+
 from settings import MODEL_PATH
 
-ANALYSES = {"window_count": count_windows}
+ANALYSES = {
+    "door_accessibility": check_doors,
+    "vertical_accessibility": check_vertical,
+    "bathroom_accessibility": check_bathrooms,
+}
 
 
 def save_result(result, results_dir):
