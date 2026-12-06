@@ -1,6 +1,6 @@
 # A5: Reflect
 
-### Your learning experience for the concept you focused on.
+### Your learning experience for the concept you focused on
 #### Pauline:
 I felt like I knew quite a bit about the OpenBIM concept from having taken the course OpenBIM (41927) in my bachelor and would therefore place myself somewhere around the **Analyst level** at the beginning. This class gave me more of an idea about who it benefits, and how different of a design/tool you can produce if you think a little different about your approach. I would now place myself at the **Self Learner level**, seeing as I have become better at identifying what information I need from a model as well as finding ways of extracting and using it for specific purposes.
 
