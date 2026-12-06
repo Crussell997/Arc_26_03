@@ -10,7 +10,7 @@ Throughout this course we have investigated how information given in an IFC mode
 
 Through the different assignments, we have gone from identifying issues in previous projects to defining our own use case, developing a separate tutorial and eventually creating a tool that carries out parts of the accessibility analysis automatically.
 
-## A1 – Forensic BIM
+## A1 - Forensic BIM
 
 In A1 we looked at models, reports and tools developed by previous students and identified issues relating to our focus area, architecture. We also looked into possible solutions to the issues we found.
 

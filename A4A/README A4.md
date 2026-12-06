@@ -1,4 +1,4 @@
-# A4: Accessibility tool
+# A4: Tool
 
 **Group number:** 3  
 **Focus area:** Architecture  

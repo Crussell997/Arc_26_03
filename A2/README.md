@@ -1,4 +1,4 @@
-# A2
+# A2: Use Case
 
 ## A2a: About your Group
 -	Pauline - 2
